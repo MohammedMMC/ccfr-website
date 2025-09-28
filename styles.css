@@ -1,0 +1,403 @@
+:root {
+  --primary-color: 50, 255, 50;
+  --secondary-color: 255, 149, 0;
+  --green-color: var(--primary-color);
+  --orange-color: var(--secondary-color);
+  --red-color: 255, 69, 58;
+  --pink-color: 255, 45, 85;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  background: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+  color: #fff;
+  overflow-x: hidden;
+  line-height: 1.6;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+.btn-primary {
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, #32ff32 0%, #28cc28 100%);
+  color: #000;
+  text-decoration: none;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, #ff9c32 0%, #cc9828 100%);
+  box-shadow: 0 2px 30px rgba(var(--secondary-color), 0.3);
+}
+
+.btn-secondary {
+  padding: 1rem 2rem;
+  background: transparent;
+  color: #fff;
+  text-decoration: none;
+  border: 2px solid #333;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+  background: rgba(var(--primary-color), 0.1);
+  border-color: rgb(var(--primary-color));
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  color: #fff;
+}
+
+/* Main Section */
+
+section#main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+section#main::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(
+      circle at 30% 20%,
+      rgba(var(--primary-color), 0.1) 0%,
+      transparent 50%
+    ),
+    radial-gradient(
+      circle at 70% 80%,
+      rgba(var(--secondary-color), 0.1) 0%,
+      transparent 50%
+    );
+  animation: pulse 8s ease-in-out infinite alternate;
+}
+
+section#main .content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+section#main h1 {
+  font-size: clamp(3rem, 8vw, 6rem);
+  font-weight: 700;
+  background: linear-gradient(135deg, #32ff32 0%, #ffffff 50%, #ff9500 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-bottom: 1.5rem;
+  line-height: 1.1;
+}
+
+section#main p {
+  font-size: 1.25rem;
+  color: #a0a0a0;
+  max-width: 600px;
+  margin-bottom: 3rem;
+}
+
+section#main .buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+section#main .buttons svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: #000;
+}
+
+/* Video Section */
+
+section#video {
+  padding: 6rem 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+section#video p {
+  text-align: center;
+  color: #a0a0a0;
+  margin-bottom: 3rem;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+section#video .video-container {
+  max-width: 800px;
+  margin: 0 auto;
+  position: relative;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  padding: 2rem;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+section#video .video-container .video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 0;
+  padding-bottom: 56.25%;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+}
+
+section#video .video-container .video-wrapper iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+
+/* Feature Section */
+
+section#features {
+  padding: 6rem 0;
+  background: rgba(255, 255, 255, 0.02);
+  backdrop-filter: blur(20px);
+}
+
+section#features .features-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-top: 4rem;
+}
+
+section#features .feature-card {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 1rem;
+  backdrop-filter: blur(20px);
+  transition: all 0.3s ease;
+}
+
+section#features .feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgba(var(--primary-color), 0.5);
+  background: rgba(var(--primary-color), 0.05);
+}
+
+section#features .feature-card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+  color: #fff;
+}
+
+section#features .feature-card p {
+  color: #a0a0a0;
+}
+
+/* Status Section */
+
+section#status {
+  padding: 6rem 0;
+}
+
+section#status .status-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-top: 3rem;
+}
+
+section#status .status-card {
+  padding: 1.5rem;
+  border-radius: 0.75rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+section#status .status-card:hover {
+  transform: scale(1.02);
+}
+
+section#status .status-green {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--green-color), 0.2),
+    rgba(var(--green-color), 0.1)
+  );
+  border: 1px solid rgba(var(--green-color), 0.3);
+}
+
+section#status .status-orange {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--orange-color), 0.2),
+    rgba(var(--orange-color), 0.1)
+  );
+  border: 1px solid rgba(var(--orange-color), 0.3);
+}
+
+section#status .status-red {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--red-color), 0.2),
+    rgba(var(--red-color), 0.1)
+  );
+  border: 1px solid rgba(var(--red-color), 0.3);
+}
+
+section#status .status-pink {
+  background: linear-gradient(
+    135deg,
+    rgba(var(--pink-color), 0.2),
+    rgba(var(--pink-color), 0.1)
+  );
+  border: 1px solid rgba(var(--pink-color), 0.3);
+}
+
+/* Installation Section */
+
+section#installation {
+  padding: 6rem 0;
+  background: rgba(0, 0, 0, 0.3);
+}
+
+section#installation .install-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+section#installation .step {
+  padding: 2rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 1rem;
+  border-left: 4px solid rgb(var(--primary-color));
+}
+
+section#installation .step-number {
+  display: flex;
+  width: 2rem;
+  height: 2rem;
+  background: rgb(var(--primary-color));
+  color: #000;
+  border-radius: 50%;
+  text-align: center;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  justify-content: center;
+  align-items: center;
+}
+
+section#installation .code-block {
+  background: #000;
+  color: rgb(var(--primary-color));
+  padding: 1rem;
+  border-radius: 0.5rem;
+  font-family: "Courier New", monospace;
+  margin: 1rem 0;
+  border: 1px solid #333;
+}
+
+/* Footer */
+
+footer {
+  padding: 3rem 0;
+  text-align: center;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+footer .links {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+footer .links a {
+  color: #a0a0a0;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+footer .links a:hover {
+  color: rgb(var(--primary-color));
+}
+
+@media (max-width: 768px) {
+  section#main .buttons {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-primary,
+  .btn-secondary {
+    width: 100%;
+    text-align: center;
+    justify-content: center;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    opacity: 0.5;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes ripple {
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
